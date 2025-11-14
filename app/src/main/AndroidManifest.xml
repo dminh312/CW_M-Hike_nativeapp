@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- File: app/src/main/AndroidManifest.xml -->
+
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MHike"
+        tools:targetApi="31">
+
+        <!-- MainActivity - Màn hình chính (LAUNCHER) -->
+        <activity
+            android:name=".activity.MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- AddHikeActivity - Thêm chuyến đi mới -->
+        <activity
+            android:name=".activity.AddHikeActivity"
+            android:exported="false"
+            android:label="Add New Hike"
+            android:parentActivityName=".activity.MainActivity" />
+
+        <!-- ConfirmHikeActivity - Xác nhận chi tiết -->
+        <activity
+            android:name=".activity.ConfirmHikeActivity"
+            android:exported="false"
+            android:label="Confirm Hike Details"
+            android:parentActivityName=".activity.AddHikeActivity" />
+
+        <!-- HikeListActivity - Danh sách chuyến đi -->
+        <activity
+            android:name=".activity.HikeListActivity"
+            android:exported="false"
+            android:label="All Hikes"
+            android:parentActivityName=".activity.MainActivity" />
+
+        <!-- HikeDetailActivity - Chi tiết chuyến đi -->
+        <activity
+            android:name=".activity.HikeDetailActivity"
+            android:exported="false"
+            android:label="Hike Details"
+            android:parentActivityName=".activity.HikeListActivity" />
+
+        <!-- ObservationActivity - Quản lý quan sát -->
+        <activity
+            android:name=".activity.ObservationActivity"
+            android:exported="false"
+            android:label="Observations"
+            android:parentActivityName=".activity.HikeDetailActivity" />
+
+        <!-- SearchActivity - Tìm kiếm -->
+        <activity
+            android:name=".activity.SearchActivity"
+            android:exported="false"
+            android:label="Search Hikes"
+            android:parentActivityName=".activity.MainActivity" />
+
+    </application>
+
+</manifest>
